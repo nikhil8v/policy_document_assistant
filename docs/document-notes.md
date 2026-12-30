@@ -74,3 +74,14 @@ Terms and supporting pages:
   answered with an exact quote (174 input and 88 output tokens). The uncovered question returned
   `not_covered` (174 input and 25 output tokens).
 - The first attempt returned a temporary 503 "high demand" error, so the app needs retries.
+
+## Known limits of the extracted text
+
+Found by reading chunks beside their pages:
+
+- The 2020 crop guidelines store "ti" as an invisible character ("Effec·ve"). Extraction repairs it.
+- A few complex tables in the crop guidelines, mainly the risk-sharing tables on pages 18 to 20 of the
+  2023 version, come out with words split between columns. They are about insurers, not farmers.
+- Some section headings in the 2018 guidelines are missed, so a chunk can carry the heading before it.
+  Its text and page number are still right.
+- Numbers inside charts in the press note lose their labels.

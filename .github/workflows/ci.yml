@@ -26,6 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6.1.0
+        with:
+          path: |
+            data/pdfs
+            .cache
+          key: documents-${{ hashFiles('data/documents.yaml', 'src/policy_assistant/chunk.py', 'src/policy_assistant/extract.py') }}
+          restore-keys: documents-
       - run: make setup
       - run: make lint
       - run: make test

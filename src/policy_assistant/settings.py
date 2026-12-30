@@ -19,3 +19,4 @@ class Settings(BaseSettings):
     documents_file: Path = PROJECT_ROOT / "data" / "documents.yaml"
     pdf_dir: Path = PROJECT_ROOT / "data" / "pdfs"
     model_cache_dir: Path = PROJECT_ROOT / ".cache" / "models"
+    embeddings_dir: Path = PROJECT_ROOT / ".cache" / "embeddings"

@@ -1,0 +1,91 @@
+# Every document the app knows about.
+# replaced_by: the doc_id of the newer version. Replaced documents are never used to answer.
+# may_copy: whether the publisher's terms clearly allow a copy in this public repository.
+
+- doc_id: pmjjby-rules-2022
+  title: Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) - Rules
+  publisher: Department of Financial Services, Ministry of Finance
+  source_url: https://jansuraksha.gov.in/Files/PMJJBY/ENGLISH/Rules.pdf
+  downloaded_on: 2026-12-31
+  sha256: a184cbee3339abe0483e8d10a56f71f5d9e6eda6415660844940349e3d216745
+  effective_date: 2022-06-01
+  reuse_terms: No terms found on the site. The department's own site asks for permission by email.
+  terms_url: https://financialservices.gov.in/node/140
+  may_copy: false
+  replaced_by: null
+
+- doc_id: pmsby-rules-2022
+  title: Pradhan Mantri Suraksha Bima Yojana (PMSBY) - Rules
+  publisher: Department of Financial Services, Ministry of Finance
+  source_url: https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/Rules.pdf
+  downloaded_on: 2026-12-31
+  sha256: 195a99298e85821bd84174c4973ad8f8be2ecf24cfb97f865799c702cae7feb5
+  effective_date: 2022-06-01
+  reuse_terms: No terms found on the site. The department's own site asks for permission by email.
+  terms_url: https://financialservices.gov.in/node/140
+  may_copy: false
+  replaced_by: null
+
+- doc_id: apy-details-2023
+  title: Atal Pension Yojana (APY) - Details of the Scheme
+  publisher: Department of Financial Services, Ministry of Finance
+  source_url: https://jansuraksha.gov.in/Files/APY/ENGLISH/APY.pdf
+  downloaded_on: 2026-12-31
+  sha256: 3b7291f47c9e17dc3378745e0fb45100b3119deb699d9cf5cfc353b6390ef939
+  # The document states no effective date. This is the date the PDF was made.
+  effective_date: 2023-11-30
+  reuse_terms: No terms found on the site. The department's own site asks for permission by email.
+  terms_url: https://financialservices.gov.in/node/140
+  may_copy: false
+  replaced_by: null
+
+- doc_id: pmfby-guidelines-2023
+  title: Pradhan Mantri Fasal Bima Yojana (PMFBY) - Operational Guidelines 2023
+  publisher: Department of Agriculture and Farmers Welfare
+  source_url: https://pmfby.amnex.co.in/pmfby/pdf/operational_guidelines_pmfby.pdf
+  downloaded_on: 2026-12-31
+  sha256: 5252ce3a62b66a448e083d87405c7ab8f8d50a360a8b5df6f97dfbfe9008c875
+  # "Effective from Kharif 2023", a season that starts in April.
+  effective_date: 2023-04-01
+  reuse_terms: May be reproduced free of charge after asking for permission by email.
+  terms_url: https://pmfby.gov.in/termsCondition
+  may_copy: false
+  replaced_by: null
+
+- doc_id: pmfby-guidelines-2020
+  title: Pradhan Mantri Fasal Bima Yojana (PMFBY) - Operational Guidelines 2020
+  publisher: Department of Agriculture and Farmers Welfare
+  source_url: https://pmfby.gov.in/pdf/Revamped%20Operational%20Guidelines_17th%20August%202020.pdf
+  downloaded_on: 2026-12-31
+  sha256: fc57c66ee9a275309bdcf84a81398376075bdd8657d026c673ef363a3a7616f8
+  # "Kharif 2020", a season that starts in April.
+  effective_date: 2020-04-01
+  reuse_terms: May be reproduced free of charge after asking for permission by email.
+  terms_url: https://pmfby.gov.in/termsCondition
+  may_copy: false
+  replaced_by: pmfby-guidelines-2023
+
+- doc_id: pmfby-guidelines-2018
+  title: Pradhan Mantri Fasal Bima Yojana (PMFBY) - Operational Guidelines 2018
+  publisher: Department of Agriculture and Farmers Welfare
+  source_url: https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf
+  downloaded_on: 2026-12-31
+  sha256: 3c663bae70fa3a02bc4b8549a436ea5df2b0b55fc17d9efe3965fdde58b18685
+  # Rabi 2018-19, a season that starts in October.
+  effective_date: 2018-10-01
+  reuse_terms: May be reproduced free of charge after asking for permission by email.
+  terms_url: https://pmfby.gov.in/termsCondition
+  may_copy: false
+  replaced_by: pmfby-guidelines-2020
+
+- doc_id: pib-vay-vandana-2024
+  title: Ayushman Vay Vandana Card for people aged 70 and over (PM-JAY) - Press note
+  publisher: Press Information Bureau
+  source_url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/nov/doc20241118436001.pdf
+  downloaded_on: 2026-12-31
+  sha256: b859ea492335b4d6941bbd112281566acfdc7871c1a3e28c510dd1f325fe00d0
+  effective_date: 2024-11-17
+  reuse_terms: May be reproduced free of charge without prior approval. The source must be acknowledged.
+  terms_url: https://pib.gov.in/Content/102_2_Copyright-Policy.aspx
+  may_copy: true
+  replaced_by: null

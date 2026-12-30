@@ -14,3 +14,6 @@ __pycache__/
 # PDFs stay out of the repository unless their terms allow a public copy
 data/pdfs/*
 !data/pdfs/pib-vay-vandana-2024.pdf
+
+# Pages made for checking by hand. They contain images of the PDFs.
+review/

@@ -21,7 +21,11 @@ dependencies = [
 policy-assistant = "policy_assistant.cli:main"
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff==0.17.8"]
+dev = [
+    "pytest==9.2.0",
+    "reportlab==4.4.10",
+    "ruff==0.17.8",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -32,11 +36,12 @@ packages = ["src/policy_assistant"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests"]
+src = ["src", "."]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "ANN", "SIM"]

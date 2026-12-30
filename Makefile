@@ -1,11 +1,12 @@
-# Every command in one place. Needs uv (https://docs.astral.sh/uv/).
-# With Podman, add: COMPOSE="uvx podman-compose==1.6.0"
+# Every command in one place. Needs uv (https://docs.astral.sh/uv/) and Docker or Podman.
+# With Podman, first run: export COMPOSE="uvx podman-compose==1.6.0"
 COMPOSE ?= docker compose
 
-.PHONY: setup lint test db stop
+.PHONY: setup lint test db ingest review stop
 
 setup:
 	uv sync --locked
+	uv run policy-assistant setup
 
 lint:
 	uv run ruff check .
@@ -16,6 +17,13 @@ test:
 
 db:
 	$(COMPOSE) up -d db
+
+ingest: db
+	uv run policy-assistant ingest
+
+# Local pages for checking chunks and questions against the PDFs by hand
+review: db
+	uv run python -m scripts.make_review_pages
 
 stop:
 	$(COMPOSE) down
