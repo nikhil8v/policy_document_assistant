@@ -8,5 +8,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# PDFs are ignored unless their reuse terms allow a public copy
+# Downloaded models
+.cache/
+
+# PDFs stay out of the repository unless their terms allow a public copy
 data/pdfs/*
+!data/pdfs/pib-vay-vandana-2024.pdf

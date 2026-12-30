@@ -1,0 +1,20 @@
+services:
+  db:
+    image: docker.io/pgvector/pgvector:1.0.0-pg18-trixie
+    environment:
+      # A local development password. The port is only open to this computer.
+      POSTGRES_USER: policy
+      POSTGRES_PASSWORD: policy
+      POSTGRES_DB: policy
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U policy -d policy"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

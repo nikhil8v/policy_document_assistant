@@ -74,9 +74,7 @@ def main() -> int:
         ("What is the monthly pension under Atal Pension Yojana?", "not_covered"),
     ]
     all_passed = True
-    with genai.Client(
-        api_key=key, http_options=types.HttpOptions(timeout=30_000)
-    ) as client:
+    with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=30_000)) as client:
         for question, expected in cases:
             try:
                 result = ask(client, model, question)

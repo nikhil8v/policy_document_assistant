@@ -1,6 +1,6 @@
 # Document notes (Phase 0)
 
-Checked on 31 December 2026. Status: **waiting for the owner's choice of documents and for the two model calls.**
+Checked on 31 December 2026. Status: **complete.** The owner chose the document list, with link-only files downloaded during setup.
 
 ## Findings
 
@@ -70,4 +70,7 @@ Terms and supporting pages:
 - Limits apply per project, and the daily count resets at midnight Pacific time
   ([rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)).
 - `scripts/phase0_model_check.py` makes the two required calls with `google-genai` 3.12.0.
-- **Result of the two calls: not measured yet.** They need a key.
+- **Result on 31 December 2026: both calls returned valid structured output.** The covered question was
+  answered with an exact quote (174 input and 88 output tokens). The uncovered question returned
+  `not_covered` (174 input and 25 output tokens).
+- The first attempt returned a temporary 503 "high demand" error, so the app needs retries.
