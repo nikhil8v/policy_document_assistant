@@ -2,7 +2,7 @@
 # With Podman, first run: export COMPOSE="uvx podman-compose==1.6.0"
 COMPOSE ?= docker compose
 
-.PHONY: setup lint test db ingest review stop
+.PHONY: setup lint test db ingest review compare-search stop
 
 setup:
 	uv sync --locked
@@ -24,6 +24,10 @@ ingest: db
 # Local pages for checking chunks and questions against the PDFs by hand
 review: db
 	uv run python -m scripts.make_review_pages
+
+# Compare search methods on the development questions
+compare-search: db
+	uv run python -m evals.compare_search
 
 stop:
 	$(COMPOSE) down

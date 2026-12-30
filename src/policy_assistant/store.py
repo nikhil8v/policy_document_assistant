@@ -1,5 +1,6 @@
 """All database access."""
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -8,6 +9,20 @@ from pgvector.psycopg import register_vector
 
 from policy_assistant.chunk import Chunk
 from policy_assistant.documents import Document
+
+
+@dataclass(frozen=True)
+class Passage:
+    """A stored chunk with the details needed to cite it."""
+
+    chunk_id: str
+    doc_id: str
+    title: str
+    source_url: str
+    page: int
+    heading: str
+    text: str
+
 
 SCHEMA_FILE = Path(__file__).resolve().parents[2] / "sql" / "schema.sql"
 
@@ -88,6 +103,65 @@ def load_chunks(connection: psycopg.Connection) -> list[Chunk]:
         "SELECT chunk_id, doc_id, page, heading, text FROM chunks ORDER BY chunk_id"
     ).fetchall()
     return [Chunk(*row) for row in rows]
+
+
+def search_by_vector(
+    connection: psycopg.Connection, question_embedding: np.ndarray, limit: int
+) -> list[tuple[str, float]]:
+    """Find current passages with the closest meaning. Returns (chunk_id, similarity).
+
+    This compares the question with every passage. That is exact, and fast for a few
+    thousand rows. An approximate index would only add setup and a chance of missing the best one.
+    """
+    return connection.execute(
+        """
+        SELECT chunk_id, 1 - (embedding <=> %(embedding)s) AS similarity
+        FROM chunks JOIN documents USING (doc_id)
+        WHERE documents.replaced_by IS NULL
+        ORDER BY embedding <=> %(embedding)s, chunk_id
+        LIMIT %(limit)s
+        """,
+        {"embedding": question_embedding, "limit": limit},
+    ).fetchall()
+
+
+def search_by_words(
+    connection: psycopg.Connection, question: str, limit: int
+) -> list[tuple[str, float]]:
+    """Find current passages that share words with the question. Returns (chunk_id, rank).
+
+    The question's word stems are joined with OR. Postgres's websearch_to_tsquery would
+    need every word to be in one passage, which a natural question almost never matches.
+    The 1 in ts_rank adjusts for length, so long passages do not win just by being long.
+    """
+    return connection.execute(
+        """
+        WITH words AS (
+            SELECT string_agg(quote_literal(lexeme), ' | ')::tsquery AS query
+            FROM unnest(to_tsvector('english', %(question)s))
+        )
+        SELECT chunk_id, ts_rank(search_text, query, 1) AS rank
+        FROM chunks JOIN documents USING (doc_id) CROSS JOIN words
+        WHERE documents.replaced_by IS NULL AND search_text @@ query
+        ORDER BY rank DESC, chunk_id
+        LIMIT %(limit)s
+        """,
+        {"question": question, "limit": limit},
+    ).fetchall()
+
+
+def load_passages(connection: psycopg.Connection, chunk_ids: list[str]) -> list[Passage]:
+    """Load passages with their source details, in the order asked for."""
+    rows = connection.execute(
+        """
+        SELECT chunk_id, doc_id, title, source_url, page, heading, text
+        FROM chunks JOIN documents USING (doc_id)
+        WHERE chunk_id = ANY(%s)
+        """,
+        (chunk_ids,),
+    ).fetchall()
+    passages = {row[0]: Passage(*row) for row in rows}
+    return [passages[chunk_id] for chunk_id in chunk_ids]
 
 
 def count_chunks(connection: psycopg.Connection) -> list[tuple[str, int]]:
