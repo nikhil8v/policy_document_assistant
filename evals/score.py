@@ -1,6 +1,6 @@
 """Score the app on the 50 test questions.
 
-    python -m evals.score            search runs live, answers come from recordings (used in CI)
+    python -m evals.score            search runs live, answers come from recordings
     python -m evals.score --live     ask Gemini, save its replies and write a new report
 
 Scores say how the app is doing. They must not be used to tune it: that is what the
@@ -35,6 +35,8 @@ from policy_assistant.settings import Settings
 
 RESULTS_DIR = EVALS_DIR / "results"
 BASELINE_FILE = RESULTS_DIR / "baseline.json"
+# Kept apart from the demo's recordings, because a live run clears out old ones.
+RECORDINGS = "test_questions"
 ALLOWED_DROP = 5.0  # percentage points
 LIVE_TRIES = 3  # how often one question is asked again if Gemini is unavailable
 
@@ -274,6 +276,7 @@ def main() -> int:
     parser.add_argument("--live", action="store_true", help="ask Gemini and save its replies")
     live = parser.parse_args().live
     settings = Settings()
+    recordings = settings.recordings_dir / RECORDINGS
     sys.stdout.reconfigure(encoding="utf-8")
 
     model: AnswerModel
@@ -283,9 +286,9 @@ def main() -> int:
             print("A live run needs GEMINI_API_KEY in .env", file=sys.stderr)
             return 1
         gemini = GeminiModel(key, settings.gemini_model, settings.gemini_requests_per_minute)
-        model = RecordingModel(gemini, settings.recordings_dir)
+        model = RecordingModel(gemini, recordings)
     else:
-        model = RecordedModel(settings.gemini_model, settings.recordings_dir)
+        model = RecordedModel(settings.gemini_model, recordings)
 
     started = time.time()
     embedder = Embedder(settings.embedding_model, settings.model_cache_dir)
@@ -297,7 +300,7 @@ def main() -> int:
             return 1
     print_scores(rows)
     if live:
-        remove_old_recordings(settings.recordings_dir, started)
+        remove_old_recordings(recordings, started)
         print(f"\nReport: {write_report(rows, model.name)}")
 
     if not BASELINE_FILE.exists():

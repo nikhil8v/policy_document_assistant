@@ -216,7 +216,8 @@ class RecordedModel:
         if json.loads(request)["question"] in self._questions:
             raise OutdatedRecordingError(
                 "The model, prompt, question or passages changed after this answer was "
-                "recorded. Run: make record-demo, then commit the new recordings."
+                "recorded. Run make record-demo (or make eval-live for the test questions), "
+                "then commit the new recordings."
             )
         raise ModelError("no_recording")
 
