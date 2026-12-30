@@ -204,4 +204,3 @@ Information Bureau, Government of India. The others are downloaded from their pu
 **It is not deployed.** To deploy it, I would run the container image on a service such as Cloud Run, use a managed
 Postgres with pgvector, keep the key in a secret manager, prepare the documents in a separate job, and add
 sign-in and a limit on requests per user.
-
