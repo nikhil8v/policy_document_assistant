@@ -1,0 +1,125 @@
+# 15 questions used for tuning search and prompts.
+# kind:           what the question tests
+# page:           the PDF page that holds the answer; other_pages also contain it
+# quote:          text on that page that supports the answer (spacing is ignored)
+# required_facts: a correct answer contains one option from every line; options are split by |
+
+- id: dev-01
+  question: "What is the yearly premium for PMJJBY?"
+  kind: plain_fact
+  doc_id: pmjjby-rules-2022
+  page: 2
+  other_pages: [1]
+  quote: "Premium: Rs.436/- per annum per member"
+  required_facts:
+    - "436"
+
+- id: dev-02
+  question: "How much will I pay if I join PMJJBY in February?"
+  kind: plain_fact
+  doc_id: pmjjby-rules-2022
+  page: 1
+  quote: "pro rata premium of Rs. 228/- is payable"
+  required_facts:
+    - "228"
+
+- id: dev-03
+  question: "My uncle is 53. Can he join PMJJBY for the first time?"
+  kind: condition
+  doc_id: pmjjby-rules-2022
+  page: 2
+  other_pages: [1]
+  quote: "entry, however, will not be possible beyond the age of 50 years"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't"
+    - "50"
+
+- id: dev-04
+  question: "How much does PMSBY pay for accidental death?"
+  kind: table
+  doc_id: pmsby-rules-2022
+  page: 1
+  quote: "Table of Benefits: Death; Sum Insured: Rs. 2 Lakh"
+  required_facts:
+    - "2 lakh|2,00,000|200000"
+
+- id: dev-05
+  question: "I shut the bank account that paid for my PMSBY. Am I still insured?"
+  kind: everyday_wording
+  doc_id: pmsby-rules-2022
+  page: 2
+  quote: "Closure of account with the Bank/ Post office or insufficiency of balance to keep the insurance in force"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't|terminate|end"
+
+- id: dev-06
+  question: "I am 18 and want an Atal Pension Yojana pension of Rs 1000 a month. What do I pay every month?"
+  kind: table
+  doc_id: apy-details-2023
+  page: 4
+  quote: "Age at entry: 18; Vesting period: 42; Minimum Guaranteed Pension of Rs. 1000/month, Return of Corpus Amount to the Nominee Rs. 1.7 Lakh, Monthly contribution: 42"
+  required_facts:
+    - "42"
+
+- id: dev-07
+  question: "After an Atal Pension Yojana subscriber dies, does the husband or wife get a smaller pension?"
+  kind: condition
+  doc_id: apy-details-2023
+  page: 1
+  other_pages: [2]
+  quote: "the spouse of the subscriber shall be entitled to receive the same pension amount as that of the subscriber until the death of the spouse"
+  required_facts:
+    - "same"
+
+- id: dev-08
+  question: "What is the most a farmer pays to insure paddy in the Kharif season under PMFBY?"
+  kind: table
+  doc_id: pmfby-guidelines-2023
+  page: 47
+  quote: "2.0% of SI or Actuarial rate, whichever is less"
+  required_facts:
+    - "2%|2.0%|2 per cent|2 percent"
+
+- id: dev-09
+  question: "I have a crop loan and do not want PMFBY cover. By when must I tell my bank?"
+  kind: condition
+  doc_id: pmfby-guidelines-2023
+  page: 15
+  other_pages: [53, 155]
+  quote: "at least seven days prior to the cut-off date for enrolment of farmers for the respective season"
+  required_facts:
+    - "seven days|7 days"
+
+- id: dev-10
+  question: "The insurance company is late paying my crop claim. Do I get anything extra for the delay?"
+  kind: everyday_wording
+  doc_id: pmfby-guidelines-2023
+  page: 59
+  quote: "penal interest @ 12% per annum shall be payable to the farmers"
+  required_facts:
+    - "12%|12 per cent|12 percent"
+
+- id: dev-11
+  question: "What monthly pension does Pradhan Mantri Shram Yogi Maandhan give?"
+  kind: not_covered
+  why_not_covered: "A different pension scheme for unorganised workers. It is not in the collection."
+
+- id: dev-12
+  question: "How do I change the mobile number linked to my Ayushman card?"
+  kind: not_covered
+  why_not_covered: "The press note does not explain card changes."
+
+- id: dev-13
+  question: "Which insurance company handles PMSBY for State Bank of India customers?"
+  kind: not_covered
+  why_not_covered: "The rules say banks may choose an insurer but do not name one for each bank."
+
+- id: dev-14
+  question: "What is the minimum support price of wheat this year?"
+  kind: not_covered
+  why_not_covered: "The crop guidelines mention support prices but give no current price."
+
+- id: dev-15
+  question: "Can a non-resident Indian join PMJJBY?"
+  kind: not_covered
+  why_not_covered: "The rules do not mention non-resident Indians."

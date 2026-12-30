@@ -1,0 +1,421 @@
+# 50 questions used only for scoring. Never tune the app on these.
+# kind:           what the question tests
+# page:           the PDF page that holds the answer; other_pages also contain it
+# quote:          text on that page that supports the answer (spacing is ignored)
+# required_facts: a correct answer contains one option from every line; options are split by |
+
+- id: test-01
+  question: "How much money does PMJJBY pay when a member dies?"
+  kind: plain_fact
+  doc_id: pmjjby-rules-2022
+  page: 2
+  quote: "Rs.2 lakh is payable on member’s death due to any cause"
+  required_facts:
+    - "2 lakh|2,00,000|200000"
+
+- id: test-02
+  question: "What premium do I pay if I join PMJJBY in October?"
+  kind: plain_fact
+  doc_id: pmjjby-rules-2022
+  page: 1
+  quote: "pro rata premium of Rs. 342/- is payable"
+  required_facts:
+    - "342"
+
+- id: test-03
+  question: "I joined PMJJBY for the first time two weeks ago. If I died of an illness today, would my family be paid?"
+  kind: condition
+  doc_id: pmjjby-rules-2022
+  page: 1
+  quote: "in case of death (other than due to accident) during lien period, no claim would be admissible"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't"
+    - "30 days|30-day|thirty|lien"
+
+- id: test-04
+  question: "My brother enrolled in PMJJBY and died in a road accident ten days later. Does the 30-day waiting period stop the claim?"
+  kind: condition
+  doc_id: pmjjby-rules-2022
+  page: 1
+  quote: "insurance cover shall not be available for death (other than due to accident) occurring during the first 30 days from the date of enrolment"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't"
+    - "accident"
+
+- id: test-05
+  question: "At what age does PMJJBY cover end?"
+  kind: plain_fact
+  doc_id: pmjjby-rules-2022
+  page: 2
+  quote: "On attaining age 55 years"
+  required_facts:
+    - "55"
+
+- id: test-06
+  question: "Out of the full PMJJBY premium of Rs 436, how much goes to the insurance company?"
+  kind: table
+  doc_id: pmjjby-rules-2022
+  page: 3
+  quote: "Insurance Premium to LIC/ Insurance Company; Full Annual Premium of Rs.436/- collected: Rs.395/-"
+  required_facts:
+    - "395"
+
+- id: test-07
+  question: "Two different banks have both cut money for my PMJJBY. Will my family get double the amount?"
+  kind: everyday_wording
+  doc_id: pmjjby-rules-2022
+  page: 2
+  quote: "insurance cover will be restricted to Rs. 2 lakh and the premium paid for duplicate insurance(s) shall be liable to be forfeited"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't|restricted|only"
+    - "2 lakh|2,00,000|200000"
+
+- id: test-08
+  question: "How much does PMSBY cost each year?"
+  kind: plain_fact
+  doc_id: pmsby-rules-2022
+  page: 2
+  other_pages: [3]
+  quote: "Premium: Rs. 20/- per annum per member"
+  required_facts:
+    - "20"
+
+- id: test-09
+  question: "I lost the sight of one eye in an accident. How much will PMSBY pay?"
+  kind: table
+  doc_id: pmsby-rules-2022
+  page: 1
+  quote: "Total and irrecoverable loss of sight of one eye or loss of use of one hand or foot; Sum Insured: Rs. 1 Lakh"
+  required_facts:
+    - "1 lakh|1,00,000|100000"
+
+- id: test-10
+  question: "A machine at work crushed both my hands and I will never use them again. What do I get from PMSBY?"
+  kind: everyday_wording
+  doc_id: pmsby-rules-2022
+  page: 1
+  quote: "Total and irrecoverable loss of both eyes or loss of use of both hands or feet or loss of sight of one eye and loss of use of hand or foot; Sum Insured: Rs. 2 Lakh"
+  required_facts:
+    - "2 lakh|2,00,000|200000"
+
+- id: test-11
+  question: "My mother is 72. Can she sign up for PMSBY?"
+  kind: condition
+  doc_id: pmsby-rules-2022
+  page: 1
+  other_pages: [2]
+  quote: "in the age group of 18 to 70 years"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't"
+    - "70"
+
+- id: test-12
+  question: "My bank took the PMSBY premium on 10 July. From which date am I covered?"
+  kind: condition
+  doc_id: pmsby-rules-2022
+  page: 2
+  quote: "in cases where auto debit takes place after 1st June, the cover shall commence from the date of auto debit of premium"
+  required_facts:
+    - "10 July|10th July|July 10|date of auto|date of the auto|date the premium"
+
+- id: test-13
+  question: "What commission does an agent earn for a new PMSBY member?"
+  kind: plain_fact
+  doc_id: pmsby-rules-2022
+  page: 3
+  quote: "Re.1/- per member (for new enrolments only)"
+  required_facts:
+    - "Re.1|Re. 1|Re 1|Rs.1|Rs. 1|Rs 1|₹1|₹ 1|1 rupee|one rupee"
+
+- id: test-14
+  question: "I am 30 and want a pension of Rs 5000 a month from Atal Pension Yojana. What is my monthly payment?"
+  kind: table
+  doc_id: apy-details-2023
+  page: 4
+  quote: "Monthly contribution: 577; Quarterly contribution: 1720"
+  required_facts:
+    - "577"
+
+- id: test-15
+  question: "If someone joins Atal Pension Yojana at 25 for a pension of Rs 3000 a month, what is the quarterly contribution?"
+  kind: table
+  doc_id: apy-details-2023
+  page: 4
+  quote: "Monthly contribution: 226; Quarterly contribution: 674"
+  required_facts:
+    - "674"
+
+- id: test-16
+  question: "How much does the nominee get back under Atal Pension Yojana if the pension chosen was Rs 4000 a month?"
+  kind: table
+  doc_id: apy-details-2023
+  page: 4
+  quote: "Return of Corpus Amount to the Nominee Rs. 6.8 Lakh"
+  required_facts:
+    - "6.8 lakh|6,80,000|680000"
+
+- id: test-17
+  question: "I pay income tax. Can I open an Atal Pension Yojana account now?"
+  kind: condition
+  doc_id: apy-details-2023
+  page: 2
+  other_pages: [3]
+  quote: "any citizen who is or has been an income-tax payer, is not eligible to join APY"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't"
+
+- id: test-18
+  question: "My wife turned 43 this year. Is it too late for her to start Atal Pension Yojana?"
+  kind: everyday_wording
+  doc_id: apy-details-2023
+  page: 2
+  quote: "The minimum age of joining APY is 18 years and maximum age is 40 years"
+  required_facts:
+    - "40"
+
+- id: test-19
+  question: "My father was paying into Atal Pension Yojana and died at 52. Can my mother keep the account going?"
+  kind: condition
+  doc_id: apy-details-2023
+  page: 2
+  quote: "has the option to continue contributing to the APY account of the subscriber for the remaining vesting period"
+  required_facts:
+    - "continue|keep"
+
+- id: test-20
+  question: "At what age does the Atal Pension Yojana pension start?"
+  kind: plain_fact
+  doc_id: apy-details-2023
+  page: 2
+  other_pages: [1, 3]
+  quote: "The age of exit and start of pension is 60 years"
+  required_facts:
+    - "60"
+
+- id: test-21
+  question: "If I leave Atal Pension Yojana before 60, do I get back the part the government paid in for me?"
+  kind: condition
+  doc_id: apy-details-2023
+  page: 3
+  quote: "the Government co-contribution, and the interest earned on the Government co-contribution, shall not be returned"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't"
+
+- id: test-22
+  question: "I have taken a crop loan from my bank. Is crop insurance under PMFBY compulsory for me?"
+  kind: older_version
+  doc_id: pmfby-guidelines-2023
+  page: 14
+  other_pages: [15, 155]
+  quote: "The scheme is optional for all farmers including farmers who have been sanctioned"
+  required_facts:
+    - "optional|voluntary|not compulsory|not mandatory|opt out|opt-out|opting out"
+  older_version:
+    doc_id: pmfby-guidelines-2018
+    page: 8
+    quote: "covered compulsorily"
+
+- id: test-23
+  question: "How do the Centre and the state split the normal PMFBY premium subsidy in Himachal Pradesh?"
+  kind: older_version
+  doc_id: pmfby-guidelines-2023
+  page: 48
+  quote: "except Himalayan & North Eastern Region (NER) State/UTs where subsidy sharing pattern between the Centre and State/UTs shall be in the 90:10 ratio"
+  required_facts:
+    - "90:10|90%|90 per cent|90 percent"
+  older_version:
+    doc_id: pmfby-guidelines-2018
+    page: 18
+    quote: "shared equally by the Centre and State Govts"
+
+- id: test-24
+  question: "For how many years must a state award a PMFBY tender to insurance companies?"
+  kind: older_version
+  doc_id: pmfby-guidelines-2023
+  page: 29
+  quote: "compulsory tender by the States/UTs for period of 3 years"
+  required_facts:
+    - "3 years|three years|3-year|three-year"
+  older_version:
+    doc_id: pmfby-guidelines-2018
+    page: 66
+    quote: "Tender should be preferably for 3 years and in no case less than 1 year"
+
+- id: test-25
+  question: "What is the highest premium rate a farmer pays for wheat in the Rabi season under PMFBY?"
+  kind: table
+  doc_id: pmfby-guidelines-2023
+  page: 47
+  quote: "Season: Rabi; Crops: All Food grain and Oilseeds crops (all Cereals, Millets, Pulses and Oilseeds crops); Maximum Premium Rate payable by farmer (% of Sum Insured)*: 1.5% of SI"
+  required_facts:
+    - "1.5%|1.5 per cent|1.5 percent"
+
+- id: test-26
+  question: "What share of the sum insured do farmers pay at most for annual commercial crops under PMFBY?"
+  kind: table
+  doc_id: pmfby-guidelines-2023
+  page: 47
+  quote: "Annual Commercial/ Annual Horticultural crops; Maximum Premium Rate payable by farmer (% of Sum Insured)*: 5% of SI"
+  required_facts:
+    - "5%|5 per cent|5 percent"
+
+- id: test-27
+  question: "Hail flattened my insured field last night. How quickly do I have to report it?"
+  kind: everyday_wording
+  doc_id: pmfby-guidelines-2023
+  page: 103
+  other_pages: [107, 112, 116, 155, 156, 171, 172]
+  quote: "Immediate intimation (within 72 hours) by the insured farmer"
+  required_facts:
+    - "72 hours|72-hour|72 hrs"
+
+- id: test-28
+  question: "What is the toll-free number for reporting crop loss under PMFBY?"
+  kind: plain_fact
+  doc_id: pmfby-guidelines-2023
+  page: 113
+  other_pages: [103, 112, 162, 172]
+  quote: "Centralized Toll-Free Number (14447)"
+  required_facts:
+    - "14447"
+
+- id: test-29
+  question: "My cut crop was drying in the field when a cyclone hit 20 days after harvest. Does PMFBY cover this?"
+  kind: condition
+  doc_id: pmfby-guidelines-2023
+  page: 17
+  other_pages: [111]
+  quote: "Coverage is available only up to a maximum period of two weeks from harvesting"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't"
+    - "two weeks|14 days|2 weeks"
+
+- id: test-30
+  question: "Drought stopped almost everyone in our notified area from sowing. What part of the sum insured does PMFBY pay?"
+  kind: condition
+  doc_id: pmfby-guidelines-2023
+  page: 90
+  other_pages: [92]
+  quote: "The amount payable would be 25% of the gross total Sum Insured"
+  required_facts:
+    - "25%|25 per cent|25 percent"
+
+- id: test-31
+  question: "A neighbour set fire to my crop on purpose. Will PMFBY pay for it?"
+  kind: everyday_wording
+  doc_id: pmfby-guidelines-2023
+  page: 18
+  quote: "Losses arising out of war and nuclear risks, malicious damage and other preventable risks shall be excluded"
+  required_facts:
+    - "not|no|cannot|can't|won't|isn't|excluded"
+
+- id: test-32
+  question: "I farm on rented land that I do not own. Can I still get crop insurance under PMFBY?"
+  kind: everyday_wording
+  doc_id: pmfby-guidelines-2023
+  page: 14
+  quote: "All farmers including sharecroppers and tenant farmers growing the notified crops in the notified areas are eligible for coverage"
+  required_facts:
+    - "yes|eligible|can get|can still|covered"
+
+- id: test-33
+  question: "Is there an income limit for getting the Ayushman Vay Vandana Card?"
+  kind: plain_fact
+  doc_id: pib-vay-vandana-2024
+  page: 5
+  quote: "This card is universal and there is no income limit"
+  required_facts:
+    - "no income limit|no|not|irrespective|regardless"
+
+- id: test-34
+  question: "How much hospital cover does PM-JAY give a family each year?"
+  kind: plain_fact
+  doc_id: pib-vay-vandana-2024
+  page: 2
+  quote: "up to ₹5 lakh per family annually"
+  required_facts:
+    - "5 lakh|5,00,000|500000"
+
+- id: test-35
+  question: "I already have diabetes. Do I have to wait before PM-JAY will treat it?"
+  kind: everyday_wording
+  doc_id: pib-vay-vandana-2024
+  page: 3
+  quote: "pre-existing diseases are covered from day one"
+  required_facts:
+    - "day one|first day|immediately|no wait|not have to wait|do not need to wait|don't have to wait|day 1"
+
+- id: test-36
+  question: "What interest rate does the Sukanya Samriddhi account pay?"
+  kind: not_covered
+  why_not_covered: "A savings scheme for girls. It is not in the collection."
+
+- id: test-37
+  question: "How big a loan can a carpenter get under PM Vishwakarma?"
+  kind: not_covered
+  why_not_covered: "A loan scheme for craft workers. It is not in the collection."
+
+- id: test-38
+  question: "When will the next PM-KISAN instalment be paid?"
+  kind: not_covered
+  why_not_covered: "A cash support scheme for farmers. It is not in the collection."
+
+- id: test-39
+  question: "Which documents must a nominee submit to claim PMJJBY money?"
+  kind: not_covered
+  why_not_covered: "The rules mention a claim process but do not list the documents."
+
+- id: test-40
+  question: "How many days after an accident do I have to file a PMSBY claim?"
+  kind: not_covered
+  why_not_covered: "The rules do not give a time limit for claims."
+
+- id: test-41
+  question: "How many weeks of maternity leave does the Employees' State Insurance scheme pay for?"
+  kind: not_covered
+  why_not_covered: "A scheme for employees. It is not in the collection."
+
+- id: test-42
+  question: "What return did Atal Pension Yojana investments earn last year?"
+  kind: not_covered
+  why_not_covered: "The document mentions investment returns but gives no yearly figure."
+
+- id: test-43
+  question: "Which hospitals in Pune accept the Ayushman Vay Vandana Card?"
+  kind: not_covered
+  why_not_covered: "The press note gives the number of hospitals, not a list."
+
+- id: test-44
+  question: "What is the PMFBY sum insured per hectare for cotton in Nagpur district this season?"
+  kind: not_covered
+  why_not_covered: "The guidelines say states announce this for each district. They do not list the amounts."
+
+- id: test-45
+  question: "Does PMSBY pay if the member dies by suicide?"
+  kind: not_covered
+  why_not_covered: "The rules do not mention suicide."
+
+- id: test-46
+  question: "What interest does the Pradhan Mantri Vaya Vandana Yojana pension plan pay?"
+  kind: not_covered
+  why_not_covered: "A pension plan with a name very like the Vay Vandana health card. It is not in the collection."
+
+- id: test-47
+  question: "Can I take a loan against my Atal Pension Yojana account?"
+  kind: not_covered
+  why_not_covered: "The document does not mention loans."
+
+- id: test-48
+  question: "Does my family have to pay income tax on the money received from PMJJBY?"
+  kind: not_covered
+  why_not_covered: "The rules do not mention tax on the payment."
+
+- id: test-49
+  question: "How much subsidy does the government give for insuring a dairy cow?"
+  kind: not_covered
+  why_not_covered: "Livestock insurance is a separate scheme. The crop guidelines only mention it in passing."
+
+- id: test-50
+  question: "How much extra income-tax deduction can I claim for investing in the National Pension System?"
+  kind: not_covered
+  why_not_covered: "A different pension system. The Atal Pension document does not cover its tax rules."
