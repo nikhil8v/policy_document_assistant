@@ -1,0 +1,11 @@
+{
+  "fingerprint": "466eae32715a5ebc55c08de44a4bb4db7c45e327dc5819e1e11ce1dd7876ca11",
+  "model": "gemini-3.5-flash-lite",
+  "question": "I am 18 and want an Atal Pension Yojana pension of Rs 1000 a month. What do I pay every month?",
+  "reply": {
+    "text": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"apy-details-2023-p4-c2\",\n      \"quote\": \"Age at entry: 18; Vesting period: 42; Minimum Guaranteed Pension of Rs. 1000/month, Return of Corpus Amount to the Nominee Rs. 1.7 Lakh, Monthly contribution: 42; Quarterly contribution: 125; Half yearly contribution: 248;\"\n    }\n  ],\n  \"answer\": \"At age 18, your monthly contribution for a minimum guaranteed pension of Rs. 1000 a month is Rs. 42.\",\n  \"status\": \"answered\"\n}",
+    "input_tokens": 2038,
+    "output_tokens": 162,
+    "model_ms": 788
+  }
+}

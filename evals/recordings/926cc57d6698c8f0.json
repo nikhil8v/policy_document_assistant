@@ -1,0 +1,11 @@
+{
+  "fingerprint": "926cc57d6698c8f0bbcf5a07f023c32253aef939df1ec2ac3861a9c064859eee",
+  "model": "gemini-3.5-flash-lite",
+  "question": "Can a non-resident Indian join PMJJBY?",
+  "reply": {
+    "text": "{\n  \"citations\": [],\n  \"answer\": \"\",\n  \"status\": \"not_covered\"\n}",
+    "input_tokens": 1147,
+    "output_tokens": 25,
+    "model_ms": 902
+  }
+}

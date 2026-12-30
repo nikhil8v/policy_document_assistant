@@ -16,5 +16,35 @@ services:
       timeout: 3s
       retries: 30
 
+  api:
+    build: .
+    image: localhost/policy-document-assistant
+    command: uvicorn policy_assistant.api:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql://policy:policy@db:5432/policy
+      # Empty means recorded answers. `make run` passes the key from .env.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_REQUESTS_PER_MINUTE: ${GEMINI_REQUESTS_PER_MINUTE:-10}
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      # The embedding model that `make setup` downloaded
+      - ./.cache/models:/app/.cache/models:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    image: localhost/policy-document-assistant
+    command: streamlit run web/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+
 volumes:
   db-data:

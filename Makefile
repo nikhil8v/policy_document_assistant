@@ -2,7 +2,7 @@
 # With Podman, first run: export COMPOSE="uvx podman-compose==1.6.0"
 COMPOSE ?= docker compose
 
-.PHONY: setup lint test db ingest ask review compare-search stop
+.PHONY: setup lint test db ingest ask demo run record-demo review compare-search stop
 
 setup:
 	uv sync --locked
@@ -24,6 +24,21 @@ ingest: db
 # Usage: make ask Q="What is the yearly premium for PMJJBY?"
 ask:
 	uv run policy-assistant ask "$(Q)"
+
+# Recorded answers to the example questions. No key is needed or used.
+demo: ingest
+	GEMINI_API_KEY= $(COMPOSE) up -d --build --force-recreate api web
+	@echo "Open http://localhost:8501 (it can take 30 seconds to start)"
+
+# Live answers. Needs GEMINI_API_KEY in .env.
+run: ingest
+	@grep -q "^GEMINI_API_KEY=." .env || (echo "Put GEMINI_API_KEY in .env first" && exit 1)
+	$(COMPOSE) up -d --build --force-recreate api web
+	@echo "Open http://localhost:8501 (it can take 30 seconds to start)"
+
+# Record the example answers again after a change to the prompt, model or passages
+record-demo: db
+	uv run python -m scripts.record_examples
 
 # Local pages for checking chunks and questions against the PDFs by hand
 review: db

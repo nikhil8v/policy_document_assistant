@@ -1,0 +1,11 @@
+{
+  "fingerprint": "3693cdeea73d38aee49820134977ef75eda31b1a6533a5bc39bea12767a21793",
+  "model": "gemini-3.5-flash-lite",
+  "question": "I shut the bank account that paid for my PMSBY. Am I still insured?",
+  "reply": {
+    "text": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"pmsby-rules-2022-p2-c4\",\n      \"quote\": \"Closure of account with the Bank/ Post office or insufficiency of balance to keep the insurance in force.\"\n    }\n  ],\n  \"answer\": \"No, your accident cover terminates upon the closure of your account with the bank or post office. According to the rules, \\\"Closure of account with the Bank/ Post office or insufficiency of balance to keep the insurance in force\\\" is an event that terminates the cover.\",\n  \"status\": \"answered\"\n}",
+    "input_tokens": 1716,
+    "output_tokens": 136,
+    "model_ms": 1284
+  }
+}

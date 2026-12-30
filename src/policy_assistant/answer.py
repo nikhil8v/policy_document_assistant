@@ -116,10 +116,9 @@ def _add_sources(answer: ModelAnswer, passages: list[Passage]) -> list[Citation]
     citations = []
     for cited in answer.citations:
         passage = by_id[cited.chunk_id]
-        # The link opens the PDF at the cited page.
-        url = f"{passage.source_url}#page={passage.page}"
+        quote = cited.quote.strip()
         citations.append(
-            Citation(passage.chunk_id, passage.title, passage.page, cited.quote.strip(), url)
+            Citation(passage.chunk_id, passage.title, passage.page, quote, passage.page_url)
         )
     return citations
 

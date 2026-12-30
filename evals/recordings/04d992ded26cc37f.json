@@ -1,0 +1,11 @@
+{
+  "fingerprint": "04d992ded26cc37f57c2950d2ab47dad7c37f86e26bea2e91ecc53b1f4a8656c",
+  "model": "gemini-3.5-flash-lite",
+  "question": "What is the yearly premium for PMJJBY?",
+  "reply": {
+    "text": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"pmjjby-rules-2022-p1-c4\",\n      \"quote\": \"Full Annual Premium of Rs.436/- is payable.\"\n    }\n  ],\n  \"answer\": \"The full annual premium for PMJJBY is Rs. 436/- for enrolment in June, July, and August, while delayed enrolment in later months requires lower pro-rata premium amounts.\",\n  \"status\": \"answered\"\n}",
+    "input_tokens": 1602,
+    "output_tokens": 116,
+    "model_ms": 8283
+  }
+}

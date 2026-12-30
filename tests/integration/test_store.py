@@ -81,3 +81,12 @@ def test_the_log_has_no_place_for_the_question(connection: psycopg.Connection) -
         "SELECT column_name FROM information_schema.columns WHERE table_name = 'question_log'"
     ).fetchall()
     assert not any("question" in name or "text" in name for (name,) in columns)
+
+
+def test_documents_are_listed_with_current_ones_first(
+    connection: psycopg.Connection, documents: list[Document]
+) -> None:
+    store.save_documents(connection, documents)
+    replaced = [row["replaced_by"] is not None for row in store.list_documents(connection)]
+    assert len(replaced) == len(documents)
+    assert replaced == sorted(replaced)

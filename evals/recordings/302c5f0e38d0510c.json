@@ -1,0 +1,11 @@
+{
+  "fingerprint": "302c5f0e38d0510cf4a87424b70d6ecbddb429a3495fef1250d861f68bff5f47",
+  "model": "gemini-3.5-flash-lite",
+  "question": "I have a crop loan and do not want PMFBY cover. By when must I tell my bank?",
+  "reply": {
+    "text": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"pmfby-guidelines-2023-p155-c2\",\n      \"quote\": \"it is mandatory for all loanee farmers to submit a signed declaration in the concerned bank branch in case they want to opt-out of the insurance coverage under the Scheme for a particular season anytime during the year but at-least 7 days before the cut-off date for enrolment and premium debiting.\"\n    }\n  ],\n  \"answer\": \"You must submit a signed declaration to your bank branch at least 7 days before the cut-off date for enrolment and premium debiting.\",\n  \"status\": \"answered\"\n}",
+    "input_tokens": 1743,
+    "output_tokens": 155,
+    "model_ms": 2014
+  }
+}

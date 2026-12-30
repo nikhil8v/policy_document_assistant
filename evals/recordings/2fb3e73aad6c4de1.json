@@ -1,0 +1,11 @@
+{
+  "fingerprint": "2fb3e73aad6c4de1fa632c081d984717a470888211abc06b17898c7b7c15fcbe",
+  "model": "gemini-3.5-flash-lite",
+  "question": "What monthly pension does Pradhan Mantri Shram Yogi Maandhan give?",
+  "reply": {
+    "text": "{\n  \"citations\": [],\n  \"answer\": \"\",\n  \"status\": \"not_covered\"\n}",
+    "input_tokens": 1341,
+    "output_tokens": 25,
+    "model_ms": 7032
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fingerprint": "6f542ab1500ff5b128eaddad1a8c2d2096db9fe0cd61b0d7a3d203380620cdf0",
+  "model": "gemini-3.5-flash-lite",
+  "question": "After an Atal Pension Yojana subscriber dies, does the husband or wife get a smaller pension?",
+  "reply": {
+    "text": "{\n  \"citations\": [\n    {\n      \"chunk_id\": \"apy-details-2023-p1-c2\",\n      \"quote\": \"After the subscriber’s demise, the spouse of the subscriber shall be entitled to receive the same pension amount as that of the subscriber until the death of the spouse\"\n    }\n  ],\n  \"answer\": \"No, the husband or wife does not get a smaller pension. After the subscriber's demise, the spouse is entitled to receive the same pension amount until their death.\",\n  \"status\": \"answered\"\n}",
+    "input_tokens": 1929,
+    "output_tokens": 128,
+    "model_ms": 2539
+  }
+}

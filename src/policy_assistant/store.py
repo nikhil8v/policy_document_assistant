@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 from uuid import UUID, uuid4
 
 import numpy as np
 import psycopg
 from pgvector.psycopg import register_vector
+from psycopg.rows import dict_row
 
 from policy_assistant.chunk import Chunk
 from policy_assistant.documents import Document
@@ -23,6 +25,11 @@ class Passage:
     page: int
     heading: str
     text: str
+
+    @property
+    def page_url(self) -> str:
+        """The link opens the PDF at this page."""
+        return f"{self.source_url}#page={self.page}"
 
 
 SCHEMA_FILE = Path(__file__).resolve().parents[2] / "sql" / "schema.sql"
@@ -193,6 +200,17 @@ def current_titles(connection: psycopg.Connection) -> list[str]:
         "SELECT title FROM documents WHERE replaced_by IS NULL ORDER BY title"
     ).fetchall()
     return [title for (title,) in rows]
+
+
+def list_documents(connection: psycopg.Connection) -> list[dict[str, Any]]:
+    """Every document, with the current ones first."""
+    with connection.cursor(row_factory=dict_row) as cursor:
+        return cursor.execute(
+            """
+            SELECT title, publisher, effective_date, source_url, replaced_by
+            FROM documents ORDER BY replaced_by IS NOT NULL, title
+            """
+        ).fetchall()
 
 
 def log_question(

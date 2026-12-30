@@ -1,0 +1,13 @@
+# Only what the Dockerfile names is copied. This keeps secrets and PDFs out even by mistake.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!.streamlit
+!sql
+!data/documents.yaml
+!data/example_questions.yaml
+!evals/recordings
+!src
+!web
+**/__pycache__
