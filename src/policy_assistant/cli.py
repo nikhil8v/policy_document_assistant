@@ -8,7 +8,12 @@ import psycopg
 
 from policy_assistant import store
 from policy_assistant.answer import answer_and_log, explain
-from policy_assistant.documents import DocumentError, download_pdf, load_documents
+from policy_assistant.documents import (
+    DocumentError,
+    download_pdf,
+    https_context,
+    load_documents,
+)
 from policy_assistant.embed import Embedder
 from policy_assistant.ingest import ingest
 from policy_assistant.model import choose_model
@@ -19,7 +24,8 @@ def setup(settings: Settings) -> None:
     """Download the PDFs and the embedding model."""
     failures = []
     headers = {"User-Agent": "policy-document-assistant/0.1"}
-    with httpx.Client(timeout=90, follow_redirects=True, headers=headers) as client:
+    context = https_context(settings.certs_dir)
+    with httpx.Client(timeout=90, follow_redirects=True, headers=headers, verify=context) as client:
         for document in load_documents(settings.documents_file):
             try:
                 print(f"{document.doc_id}: {download_pdf(document, settings.pdf_dir, client)}")

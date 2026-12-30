@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     documents_file: Path = PROJECT_ROOT / "data" / "documents.yaml"
     pdf_dir: Path = PROJECT_ROOT / "data" / "pdfs"
+    certs_dir: Path = PROJECT_ROOT / "data" / "certs"
     model_cache_dir: Path = PROJECT_ROOT / ".cache" / "models"
     embeddings_dir: Path = PROJECT_ROOT / ".cache" / "embeddings"
     recordings_dir: Path = PROJECT_ROOT / "evals" / "recordings"

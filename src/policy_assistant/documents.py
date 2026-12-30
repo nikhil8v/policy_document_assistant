@@ -1,9 +1,11 @@
 """The list of source documents, and downloading them safely."""
 
 import hashlib
+import ssl
 from datetime import date
 from pathlib import Path
 
+import certifi
 import httpx
 import yaml
 from pydantic import BaseModel, ConfigDict
@@ -60,6 +62,19 @@ def check_pdf(document: Document, pdf_dir: Path) -> Path:
             f"{document.source_url}"
         )
     return path
+
+
+def https_context(certs_dir: Path) -> ssl.SSLContext:
+    """Check certificates as usual, with the ones that a publisher's server forgets to send.
+
+    jansuraksha.gov.in leaves out the certificate that links it to a trusted root. Browsers
+    find it themselves, but Python does not. Adding it trusts nobody new: it is only
+    accepted because a root that is already trusted signed it.
+    """
+    context = ssl.create_default_context(cafile=certifi.where())
+    for path in sorted(certs_dir.glob("*.pem")):
+        context.load_verify_locations(path)
+    return context
 
 
 def download_pdf(document: Document, pdf_dir: Path, client: httpx.Client) -> str:

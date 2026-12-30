@@ -85,3 +85,12 @@ Found by reading chunks beside their pages:
 - Some section headings in the 2018 guidelines are missed, so a chunk can carry the heading before it.
   Its text and page number are still right.
 - Numbers inside charts in the press note lose their labels.
+
+## A server that sends an incomplete certificate chain
+
+Found while testing a fresh clone. `jansuraksha.gov.in` does not send the certificate that links its own one to
+a trusted root. Browsers find the missing one themselves, but Python stops with `CERTIFICATE_VERIFY_FAILED`, so
+three PDFs could not be downloaded. Certificate checks were not turned off. The missing certificate, published
+by GlobalSign at `http://secure.globalsign.com/cacert/gsgccr3evtlsca2025.crt`, is kept in `data/certs/`. It expires on
+16 July 2027. The site's own certificate expires on 2 January 2027, and its replacement may need a different
+one. If the download fails, `make setup` says which file to save from a browser.

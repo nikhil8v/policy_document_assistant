@@ -1,4 +1,5 @@
 import hashlib
+import ssl
 from pathlib import Path
 
 import httpx
@@ -9,6 +10,7 @@ from policy_assistant.documents import (
     DocumentError,
     check_pdf,
     download_pdf,
+    https_context,
     load_documents,
 )
 from policy_assistant.settings import PROJECT_ROOT, Settings
@@ -57,3 +59,11 @@ def test_only_pdfs_we_may_copy_are_allowed_into_git() -> None:
     }
     documents = load_documents(Settings(_env_file=None).documents_file)
     assert allowed == {document.doc_id for document in documents if document.may_copy}
+
+
+def test_adding_a_certificate_does_not_turn_checks_off() -> None:
+    context = https_context(Settings(_env_file=None).certs_dir)
+    assert context.verify_mode == ssl.CERT_REQUIRED
+    assert context.check_hostname
+    names = str([certificate["subject"] for certificate in context.get_ca_certs()])
+    assert "GlobalSign GCC R3 EV TLS CA 2025" in names
