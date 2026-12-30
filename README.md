@@ -9,7 +9,31 @@ behind every answer, and says so when the documents do not cover a question.
 |---|---|
 | ![An answer with a quote and page number](docs/images/answer.png) | ![A refusal that lists the documents searched](docs/images/refusal.png) |
 
-**Built with:** Python 3.12, PostgreSQL with pgvector, Gemini, FastAPI, Streamlit, Docker and GitHub Actions.
+## The problem
+
+Scheme rules sit in long PDFs. One crop insurance guideline alone has 213 pages. A person, or the bank worker
+helping them, needs to know who qualifies, what is covered and how to claim. A confident wrong answer can cost
+someone a claim, so this app would rather refuse than guess.
+
+## Key features
+
+- Every answer shows the document, the exact page and a quote that code has checked.
+- Refuses when the documents do not cover a question, instead of guessing.
+- Merges vector search and word search, both in PostgreSQL.
+- Shows the closest passages if Gemini is unavailable.
+- Runs a demo from recorded answers, with no API key.
+
+## Technology stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.12, SQL |
+| Database and search | PostgreSQL with pgvector, fastembed |
+| Model | Gemini API |
+| API and web page | FastAPI, Pydantic, Streamlit |
+| PDF reading | pdfplumber |
+| Quality and packaging | pytest, Ruff, GitHub Actions, uv, Docker Compose |
+
 No LangChain or LlamaIndex: every step is plain code you can read.
 
 ## Results
@@ -26,12 +50,6 @@ Measured on 31 December 2026 with `gemini-3.5-flash-lite`.
 The development questions were used to tune the app, so the first three rows are **not** an accuracy score.
 The 50 test questions are written and checked by hand, and the scoring code is ready.
 [How it was evaluated](docs/evaluation.md)
-
-## The problem
-
-Scheme rules sit in long PDFs. One crop insurance guideline alone has 213 pages. A person, or the bank worker
-helping them, needs to know who qualifies, what is covered and how to claim. A confident wrong answer can cost
-someone a claim, so this app would rather refuse than guess.
 
 ## How it works
 
@@ -125,32 +143,6 @@ GitHub Actions runs the code checks and tests on every push and pull request. Sc
 Recorded answers carry a fingerprint of the model, prompt, question and passages. If any of them changes, the
 app refuses to replay the old answer.
 
-## What went wrong, and what I learned
-
-1. **An average hid a complete failure.** Search found the right pension table row 96% of the time, which looked
-   fine. But all 10 misses were for age 18, the first row, which was stored in the same passage as the table's
-   introduction. Keeping rows and paragraphs apart fixed all of them.
-2. **The order of output fields changed the answers.** The model sometimes refused a question whose rule was
-   right in front of it. It had to write `status` first, before looking for evidence. Asking for quotes first and
-   the verdict last fixed it: 8 correct out of 8 repeats.
-3. **It only worked on my computer.** Testing from a fresh clone showed that Python could not download three PDFs,
-   because a government server sends an incomplete certificate chain. I supplied the missing certificate instead
-   of turning the check off.
-
-One development question still fails. The user asks about a "late" payment, but the document says "beyond
-stipulated timelines", and neither search connects them. The app refuses, which is the safe failure.
-
-## Main decisions
-
-| Choice | Why | What it costs |
-|---|---|---|
-| Postgres for everything | One database for text, vectors and word search | Less specialised than a vector database |
-| Two searches, merged | Words find names and numbers, vectors find other wordings | More to explain |
-| Passages stay on one page | Every citation has an exact page | A rule that crosses a page is split |
-| Quotes checked in code | A model cannot be trusted to check itself | Some correct answers may be refused |
-
-All eight, with reasons: [docs/decisions.md](docs/decisions.md)
-
 ## Project structure
 
 ```
@@ -178,6 +170,32 @@ All eight, with reasons: [docs/decisions.md](docs/decisions.md)
 └── docs/                   architecture, decisions, evaluation, document checks
 ```
 
+## What went wrong, and what I learned
+
+1. **An average hid a complete failure.** Search found the right pension table row 96% of the time, which looked
+   fine. But all 10 misses were for age 18, the first row, which was stored in the same passage as the table's
+   introduction. Keeping rows and paragraphs apart fixed all of them.
+2. **The order of output fields changed the answers.** The model sometimes refused a question whose rule was
+   right in front of it. It had to write `status` first, before looking for evidence. Asking for quotes first and
+   the verdict last fixed it: 8 correct out of 8 repeats.
+3. **It only worked on my computer.** Testing from a fresh clone showed that Python could not download three PDFs,
+   because a government server sends an incomplete certificate chain. I supplied the missing certificate instead
+   of turning the check off.
+
+One development question still fails. The user asks about a "late" payment, but the document says "beyond
+stipulated timelines", and neither search connects them. The app refuses, which is the safe failure.
+
+## Main decisions
+
+| Choice | Why | What it costs |
+|---|---|---|
+| Postgres for everything | One database for text, vectors and word search | Less specialised than a vector database |
+| Two searches, merged | Words find names and numbers, vectors find other wordings | More to explain |
+| Passages stay on one page | Every citation has an exact page | A rule that crosses a page is split |
+| Quotes checked in code | A model cannot be trusted to check itself | Some correct answers may be refused |
+
+All eight, with reasons: [docs/decisions.md](docs/decisions.md)
+
 ## Documents and reuse terms
 
 | Document | In force from | Used for answers |
@@ -191,16 +209,23 @@ All eight, with reasons: [docs/decisions.md](docs/decisions.md)
 
 Only the press note may clearly be copied, so it is the only PDF in this repository. It comes from the Press
 Information Bureau, Government of India. The others are downloaded from their publishers.
-[Terms and checks](docs/document-notes.md). The MIT licence covers my code only.
+[Terms and checks](docs/document-notes.md).
 
-## Limits and next steps
+## Limits
 
 - **This is not official advice.** Check the linked document or the scheme's helpline.
-- Answer accuracy is not measured yet. That is the next step.
+- Answer accuracy is not measured yet.
 - The 2023 crop guidelines may miss later changes to wild animal and paddy flooding cover.
 - English only, one question at a time, and no scanned PDFs.
-- Rewriting a question in official wording before searching could fix the "late payment" miss.
+- It is not deployed, and it has no sign-in.
 
-**It is not deployed.** To deploy it, I would run the container image on a service such as Cloud Run, use a managed
-Postgres with pgvector, keep the key in a secret manager, prepare the documents in a separate job, and add
-sign-in and a limit on requests per user.
+## Future improvements
+
+1. Score the 50 test questions and publish the result.
+2. Rewrite a question in official wording before searching, which could fix the "late payment" miss.
+3. Deploy it: a container service such as Cloud Run, a managed Postgres with pgvector, the key in a secret
+   manager, a separate job to prepare the documents, and sign-in with a limit on requests per user.
+
+## Licence
+
+[MIT](LICENSE), for the code only. The documents belong to their publishers.
