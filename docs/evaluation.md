@@ -29,8 +29,8 @@ top 5 passages are kept.
 
 | Method | Right page in the top 5 | Exact supporting quote in the top 5 |
 |---|---|---|
-| Vectors only | 9 of 10 | 6 of 10 |
-| Words only | 9 of 10 | 7 of 10 |
+| Vectors only | 9 of 10 | 8 of 10 |
+| Words only | 9 of 10 | 6 of 10 |
 | **Both, merged** | **9 of 10** | **7 of 10** |
 
 **How to read this.** Ten questions are too few to prove one method better. The result does not show that
@@ -44,14 +44,16 @@ example, the 50-year age limit for PMJJBY is stated in four places.
 **Requiring every word finds nothing.** With Postgres's usual `websearch_to_tsquery`, the two natural
 questions tried (dev-02 and dev-10) matched 0 passages. The app joins the words with OR.
 
-**Table lookups.** The rows of the pension contribution table look almost the same to vector search. This was
-tested with 60 generated questions, with ages and amounts that are not in the test set. The right row
-was in the top 5 for 58 of 60 with both searches (vectors alone 55, words alone 60). Splitting each row into
-smaller passages gave 60 of 60, which was not worth the extra code.
+**Table lookups.** The rows of the pension contribution table look almost the same to search. This was
+tested with 226 generated questions that ask for one row by age. At first 10 were missed, and all 10 were
+about age 18, the first row. That row was stored in the same passage as the table's introduction, which
+hid it. Table rows and paragraphs are now kept in separate passages, and none of the 226 is missed. An
+average would have hidden this: 96% looked fine, while one age failed every time.
 
 ### Tuning
 
-One setting was changed: word rank is now adjusted for passage length. Several others were tried (more
+Two things were changed: word rank is adjusted for passage length, and table rows are kept apart from
+paragraphs. Several others were tried (more
 candidates, a different merge constant, extra weight for headings and rare words). They moved one or two
 questions, which is not enough evidence with ten questions, so the usual defaults stayed.
 
@@ -63,8 +65,23 @@ questions, which is not enough evidence with ten questions, so the usual default
   "penal interest". The rule also sits in the middle of a long passage about subsidy dates, which blurs its
   meaning. The likely fix is to have a model rewrite the question in official wording before searching. That
   costs one more model call per question, so it is listed as a next step.
-- **dev-03 and dev-06** find the right page, but not the exact quote. For dev-03, other passages give the
-  same rule. For dev-06, the table row for the right age ranks just below rows for other ages.
+- **Exact quotes.** For two more questions the right page is found, but not the exact quote. Other
+  passages on those pages can still support the answer.
+
+## Answers to the development questions
+
+Run live with `gemini-3.5-flash-lite` on 31 December 2026. These questions were used for tuning, so this is
+**not** an accuracy score.
+
+- 14 of 15 were handled correctly. dev-10 was refused, because search does not find its rule. That is a safe
+  failure: the app said it did not know.
+- **Refusal threshold:** unrelated questions had a best similarity of 0.612 or less, and the weakest
+  answerable question had 0.684. The threshold is 0.62. Closer calls are left to the model.
+- **Evidence before verdict.** dev-03 was sometimes refused, although its rule was in the passages. The model
+  had to write `status` first, before it had looked for a quote. The structure now asks for citations first
+  and `status` last. dev-03 was then answered 8 times out of 8, and the five uncovered questions were
+  refused in both runs. One prompt sentence was also added: applying a stated rule, such as an age limit,
+  to the person's details counts as answering.
 
 ## Answer results
 

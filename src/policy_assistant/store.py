@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from uuid import UUID, uuid4
 
 import numpy as np
 import psycopg
@@ -185,3 +186,45 @@ def fingerprint(connection: psycopg.Connection) -> str:
         """
     ).fetchone()
     return row[0]
+
+
+def current_titles(connection: psycopg.Connection) -> list[str]:
+    rows = connection.execute(
+        "SELECT title FROM documents WHERE replaced_by IS NULL ORDER BY title"
+    ).fetchall()
+    return [title for (title,) in rows]
+
+
+def log_question(
+    connection: psycopg.Connection,
+    *,
+    status: str,
+    refusal_reason: str | None,
+    chunk_ids: list[str],
+    model: str | None,
+    input_tokens: int,
+    output_tokens: int,
+    search_ms: int,
+    model_ms: int,
+) -> UUID:
+    """Record how a request went. The question is left out: it may hold personal details."""
+    request_id = uuid4()
+    connection.execute(
+        """
+        INSERT INTO question_log (request_id, status, refusal_reason, chunk_ids, model,
+                                  input_tokens, output_tokens, search_ms, model_ms)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """,
+        (
+            request_id,
+            status,
+            refusal_reason,
+            chunk_ids,
+            model,
+            input_tokens,
+            output_tokens,
+            search_ms,
+            model_ms,
+        ),
+    )
+    return request_id

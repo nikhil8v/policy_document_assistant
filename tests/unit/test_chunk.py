@@ -67,6 +67,16 @@ def test_table_that_continues_on_the_next_page_keeps_its_header() -> None:
     assert chunks[1].text == "Year: 2020; Yield: 1700\nYear: 2021; Yield: 1600"
 
 
+def test_a_tables_first_row_is_not_hidden_behind_its_introduction() -> None:
+    table = Table([["Age", "Monthly"], ["18", "42"], ["19", "46"]])
+    page = PageContent(1, [line("1. Costs", bold=True), line("What members pay."), table])
+    chunks = chunk_pages("d", [page], count_words)
+    assert [chunk.text for chunk in chunks] == [
+        "1. Costs\nWhat members pay.",
+        "Age: 18; Monthly: 42\nAge: 19; Monthly: 46",
+    ]
+
+
 def test_long_text_is_split_without_losing_words() -> None:
     text = " ".join(f"Sentence {number} has five words." for number in range(40))
     chunks = chunk_pages("d", [PageContent(1, [line(text)])], count_words, max_tokens=50)

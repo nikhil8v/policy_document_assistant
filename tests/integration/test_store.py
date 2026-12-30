@@ -61,3 +61,23 @@ def test_an_unknown_replacement_is_rejected(
     store.save_documents(connection, [wrong])
     with pytest.raises(psycopg.errors.ForeignKeyViolation):
         connection.execute("SET CONSTRAINTS ALL IMMEDIATE")
+
+
+def test_the_log_has_no_place_for_the_question(connection: psycopg.Connection) -> None:
+    store.log_question(
+        connection,
+        status="refused",
+        refusal_reason="not_covered",
+        chunk_ids=["a", "b"],
+        model="test-model",
+        input_tokens=10,
+        output_tokens=2,
+        search_ms=5,
+        model_ms=900,
+    )
+    row = connection.execute("SELECT status, chunk_ids, model_ms FROM question_log").fetchone()
+    assert row == ("refused", ["a", "b"], 900)
+    columns = connection.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_name = 'question_log'"
+    ).fetchall()
+    assert not any("question" in name or "text" in name for (name,) in columns)

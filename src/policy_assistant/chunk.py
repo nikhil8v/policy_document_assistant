@@ -32,6 +32,7 @@ class Block:
 
     heading: str
     text: str
+    is_table_row: bool = False
 
 
 def chunk_pages(
@@ -131,7 +132,7 @@ class _BlockBuilder:
             header, body = self.table_header, table.rows
         self.table_header = header
         for text in table_to_rows(header, body, self.known_words):
-            self.blocks.append(Block(self._heading(), text))
+            self.blocks.append(Block(self._heading(), text, is_table_row=True))
 
 
 def most_common(values: list[float]) -> float:
@@ -251,21 +252,30 @@ def clean_cell(cell: str | None, known_words: set[str]) -> str:
 
 
 def _pack(blocks: list[Block], count_tokens: Callable[[str], int], max_tokens: int) -> list[Block]:
-    """Join neighbouring blocks under the same heading while they fit."""
+    """Join neighbouring blocks under the same heading while they fit.
+
+    Table rows are not joined to the paragraph above them. When they were, a table's first
+    row was hidden behind its introduction, and search found every row except that one.
+    """
     packed: list[Block] = []
     size = 0
     for block in blocks:
         for text in _split_long(block.text, count_tokens, max_tokens):
             tokens = count_tokens(text)
-            same_heading = bool(packed) and packed[-1].heading == block.heading
+            belongs_together = (
+                bool(packed)
+                and packed[-1].heading == block.heading
+                and packed[-1].is_table_row == block.is_table_row
+            )
             # A heading's own line joins the paragraph below it, even if that has a label.
             only_heading = bool(packed) and packed[-1].text.rstrip(":") == packed[-1].heading
-            if (same_heading or only_heading) and size + tokens <= max_tokens:
+            if (belongs_together or only_heading) and size + tokens <= max_tokens:
                 packed[-1].text += "\n" + text
                 packed[-1].heading = block.heading
+                packed[-1].is_table_row = block.is_table_row
                 size += tokens
             else:
-                packed.append(Block(block.heading, text))
+                packed.append(Block(block.heading, text, block.is_table_row))
                 size = tokens
     return packed
 

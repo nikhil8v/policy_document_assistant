@@ -2,7 +2,7 @@
 # With Podman, first run: export COMPOSE="uvx podman-compose==1.6.0"
 COMPOSE ?= docker compose
 
-.PHONY: setup lint test db ingest review compare-search stop
+.PHONY: setup lint test db ingest ask review compare-search stop
 
 setup:
 	uv sync --locked
@@ -20,6 +20,10 @@ db:
 
 ingest: db
 	uv run policy-assistant ingest
+
+# Usage: make ask Q="What is the yearly premium for PMJJBY?"
+ask:
+	uv run policy-assistant ask "$(Q)"
 
 # Local pages for checking chunks and questions against the PDFs by hand
 review: db
